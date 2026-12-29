@@ -26,9 +26,11 @@ def publish(project, asset, loaders, version, release, token):
             return
         raise SystemExit(f"{project} already has version {version} with a different file")
 
+    title = release.get("name") or f"Structura {version}"
+    variant = "Datapack" if loaders == ["datapack"] else "Paper / Folia"
     metadata = {
         "project_id": project,
-        "name": release.get("name") or f"Structura {version}",
+        "name": f"{title} ({variant})",
         "version_number": version,
         "changelog": release.get("body") or "",
         "game_versions": GAME_VERSIONS,
@@ -61,26 +63,23 @@ def main():
     if not token:
         raise SystemExit("Set the MODRINTH_TOKEN repository secret")
 
+    project = os.environ.get("MODRINTH_PROJECT_ID", "")
+    if not re.fullmatch(r"[a-zA-Z0-9]+", project):
+        raise SystemExit("Set MODRINTH_PROJECT_ID to your Modrinth project ID")
     targets = [
-        (os.environ.get("MODRINTH_DATAPACK_PROJECT_ID"), f"Structura-{version}.zip", ["datapack"]),
-        (os.environ.get("MODRINTH_PLUGIN_PROJECT_ID"), f"Structura-{version}.jar", ["paper", "folia"]),
+        (f"Structura-{version}.zip", ["datapack"]),
+        (f"Structura-{version}.jar", ["paper", "folia"]),
     ]
-    targets = [(project, name, loaders) for project, name, loaders in targets if project]
-    if not targets:
-        raise SystemExit("Set at least one MODRINTH_*_PROJECT_ID repository variable")
-    for project, _, _ in targets:
-        if not re.fullmatch(r"[a-zA-Z0-9]+", project):
-            raise SystemExit("Use a Modrinth project ID in the repository variable")
 
     with TemporaryDirectory() as directory:
         args = ["gh", "release", "download", tag, "--dir", directory]
-        for _, name, _ in targets:
+        for name, _ in targets:
             args.extend(["--pattern", name])
         subprocess.run(args, check=True)
-        for _, name, _ in targets:
+        for name, _ in targets:
             if not (Path(directory) / name).is_file():
                 raise SystemExit(f"Attach {name} to the GitHub release")
-        for project, name, loaders in targets:
+        for name, loaders in targets:
             publish(project, Path(directory) / name, loaders, version, release, token)
 
 
