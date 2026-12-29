@@ -1,0 +1,28 @@
+name: Publish to Modrinth
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modrinth-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_DATAPACK_PROJECT_ID: ${{ vars.MODRINTH_DATAPACK_PROJECT_ID }}
+          MODRINTH_PLUGIN_PROJECT_ID: ${{ vars.MODRINTH_PLUGIN_PROJECT_ID }}
+        run: python3 .github/publish_modrinth.py
