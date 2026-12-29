@@ -1,0 +1,59 @@
+# Restart the server after editing this file. /reload will not apply changes.
+# Changes affect only newly generated chunks. Existing structures stay in place.
+#
+# Set enabled to false to disable the entire group.
+# When the group is enabled, set each structure to true or false to turn it on or off.
+
+betterdeserttemples:
+  enabled: true
+  desert_temple: true
+
+betterdungeons:
+  enabled: true
+  skeleton_dungeon: true
+  small_dungeon: true
+  small_nether_dungeon: true
+  zombie_dungeon: true
+
+betterjungletemples:
+  enabled: true
+  jungle_temple: true
+
+bettermineshafts:
+  enabled: true
+  mineshaft_acacia: true
+  mineshaft_desert: true
+  mineshaft_dripstone: true
+  mineshaft_ice: true
+  mineshaft_jungle: true
+  mineshaft_lush: true
+  mineshaft_mesa: true
+  mineshaft_mushroom: true
+  mineshaft_oak: true
+  mineshaft_overgrown: true
+  mineshaft_red_desert: true
+  mineshaft_spruce: true
+  mineshaft_spruce_snowy: true
+
+betteroceanmonuments:
+  enabled: true
+  ocean_monument: true
+
+betterwitchhuts:
+  enabled: true
+  witch_circle: true
+  witch_hut: true
+
+yungsextras:
+  enabled: true
+  desert_chillzones: true
+  desert_giant_torches: true
+  desert_obelisks: true
+  desert_ruins: true
+  desert_wells: true
+  swamp_arches: true
+  swamp_churches: true
+  swamp_cubbies: true
+  swamp_double_arches: true
+  swamp_ogres: true
+  swamp_pillars: true

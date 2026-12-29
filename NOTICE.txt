@@ -1,0 +1,23 @@
+Structura - YUNG's Port
+Unofficial vanilla structure port for Minecraft Java 26.2, 26.3, 26.4 and 26.4.1
+Modified 2026-12-29
+
+Original projects by YUNGNICKYOUNG and contributors. All upstream rights
+and credits remain with their respective authors. No endorsement implied.
+The port converts custom processors to vanilla rules and baked NBT,
+rebuilds mineshaft geometry, adapts placement and loot, and increases
+combat difficulty. Structure overrides keep shared biome tags intact.
+The modern overlay converts block states, spawn counts and advancement predicates.
+
+The port is distributed under GNU LGPL version 3, without warranty.
+See LICENSE (LGPLv3) and COPYING (GPLv3). The matching source archive
+contains the Python builders and upstream data under upstream/.
+
+Original projects and revisions
+https://github.com/YUNG-GANG/YUNGs-Better-Desert-Temples/tree/0b0f1e1c399dba1c9731946242f7e4ae9dec365a
+https://github.com/YUNG-GANG/YUNGs-Better-Dungeons/tree/631719bfeca523773c01e10016b3361567c44a25
+https://github.com/YUNG-GANG/YUNGs-Better-Jungle-Temples/tree/b4bd31d18ae8073221fdfddc29e1127372b12ac6
+https://github.com/YUNG-GANG/YUNGs-Better-Mineshafts/tree/89399904d42d059e31dd3e0bdf3ab7d3560fab8a
+https://github.com/YUNG-GANG/YUNGs-Better-Ocean-Monuments/tree/2174d15ed87ac9eb654dfd93dc3744d1288712df
+https://github.com/YUNG-GANG/YUNGs-Better-Witch-Huts/tree/9dae4e7ab320c98fd5925d97e59b87c39f278483
+https://github.com/YUNG-GANG/YUNGs-Extras/tree/33c1bde3dee72a310ca545544c1f0ce7aa48691f

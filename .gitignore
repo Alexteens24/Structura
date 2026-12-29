@@ -1,0 +1,10 @@
+/mydatapack/
+/*.zip
+/tools/vanilla/
+/libraries/
+/versions/
+/logs/
+.qoder/
+__pycache__/
+*.py[cod]
+.DS_Store

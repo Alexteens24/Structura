@@ -1,0 +1,8 @@
+name: Structura
+version: '1.0.0'
+api-version: '26.2'
+main: pack.Structura
+bootstrapper: pack.Bootstrap
+description: Structura - YUNG's Port (unofficial)
+
+folia-supported: true

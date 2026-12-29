@@ -1,0 +1,72 @@
+{
+  "desert_pyramid": {
+    "type": "minecraft:desert_pyramid",
+    "spawn_overrides": {},
+    "step": "surface_structures"
+  },
+  "mineshaft": {
+    "type": "minecraft:mineshaft",
+    "mineshaft_type": "normal",
+    "spawn_overrides": {},
+    "step": "underground_structures"
+  },
+  "mineshaft_mesa": {
+    "type": "minecraft:mineshaft",
+    "mineshaft_type": "mesa",
+    "spawn_overrides": {},
+    "step": "underground_structures"
+  },
+  "monument": {
+    "type": "minecraft:ocean_monument",
+    "spawn_overrides": {
+      "axolotls": {
+        "bounding_box": "full",
+        "spawns": []
+      },
+      "monster": {
+        "bounding_box": "full",
+        "spawns": [
+          {
+            "type": "minecraft:guardian",
+            "maxCount": 4,
+            "minCount": 2,
+            "weight": 1
+          }
+        ]
+      },
+      "underground_water_creature": {
+        "bounding_box": "full",
+        "spawns": []
+      }
+    },
+    "step": "surface_structures"
+  },
+  "swamp_hut": {
+    "type": "minecraft:swamp_hut",
+    "spawn_overrides": {
+      "creature": {
+        "bounding_box": "piece",
+        "spawns": [
+          {
+            "type": "minecraft:cat",
+            "maxCount": 1,
+            "minCount": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "monster": {
+        "bounding_box": "piece",
+        "spawns": [
+          {
+            "type": "minecraft:witch",
+            "maxCount": 1,
+            "minCount": 1,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "step": "surface_structures"
+  }
+}
