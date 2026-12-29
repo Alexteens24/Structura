@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 API = "https://api.modrinth.com/v2"
@@ -14,9 +15,15 @@ GAME_VERSIONS = ["26.2", "26.3", "26.4", "26.4.1"]
 
 
 def publish(project, asset, loaders, version, release, token):
-    request = Request(f"{API}/project/{project}/version", headers={"User-Agent": USER_AGENT})
-    with urlopen(request, timeout=30) as response:
-        versions = json.load(response)
+    request = Request(f"{API}/project/{project}/version", headers={
+        "User-Agent": USER_AGENT, "Authorization": token,
+    })
+    try:
+        with urlopen(request, timeout=30) as response:
+            versions = json.load(response)
+    except HTTPError as error:
+        raise SystemExit(f"Cannot read Modrinth project {project}: HTTP {error.code}. "
+                         "Check the project ID and the token's access to it.") from error
     digest = hashlib.sha512(asset.read_bytes()).hexdigest()
     for existing in versions:
         if existing["version_number"] != version or set(existing["loaders"]) != set(loaders):
@@ -41,20 +48,37 @@ def publish(project, asset, loaders, version, release, token):
         "file_parts": ["artifact"],
         "primary_file": "artifact",
     }
-    subprocess.run([
+    response_file = asset.parent / "modrinth-response.json"
+    upload = subprocess.run([
         "curl", "--fail-with-body", "--silent", "--show-error", "--max-time", "120",
         "--user-agent", USER_AGENT, "--header", f"Authorization: {token}",
         "--form-string", f"data={json.dumps(metadata)}",
         "--form", f"artifact=@{asset}",
-        "--output", str(asset.parent / "modrinth-response.json"),
+        "--output", str(response_file),
         f"{API}/version",
-    ], check=True)
-    result = json.loads((asset.parent / "modrinth-response.json").read_text())
+    ])
+    if upload.returncode:
+        detail = response_file.read_text() if response_file.exists() else "No response body"
+        raise SystemExit(f"Modrinth rejected {asset.name}: {detail}")
+    result = json.loads(response_file.read_text())
     print(f"Published {asset.name} as Modrinth version {result['id']}")
 
 
+def get_release():
+    tag = os.environ.get("RELEASE_TAG")
+    if not tag:
+        return json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["release"]
+    result = json.loads(subprocess.check_output([
+        "gh", "release", "view", "--json", "tagName,name,body,isPrerelease,isDraft", "--", tag,
+    ]))
+    if result["isDraft"]:
+        raise SystemExit("Publish the GitHub Release before uploading it to Modrinth")
+    return {"tag_name": result["tagName"], "name": result["name"],
+            "body": result["body"], "prerelease": result["isPrerelease"]}
+
+
 def main():
-    release = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["release"]
+    release = get_release()
     tag = release["tag_name"]
     if not re.fullmatch(r"v?\d+\.\d+\.\d+(?:-[a-zA-Z0-9][a-zA-Z0-9.-]*)?", tag):
         raise SystemExit("Use a release tag like v1.0.0 or v1.0.0-beta.1")
