@@ -22,6 +22,6 @@ python3 tools/verify.py mydatapack.zip
 
 The build replaces `mydatapack/`. By default Structura boosts spawners, hostile mobs and monster group sizes. Run `python3 tools/build.py --no-difficulty-boost` to skip that pass. The Paper build embeds whichever ZIP you built last.
 
-[So sánh với 7 mod gốc (tiếng Việt)](docs/SO_SANH_MOD_GOC.md) · [Conversion notes](docs/ARCHITECTURE.md)
+[Comparison with the seven original mods](docs/MOD_COMPARISON.md) · [Conversion notes](docs/ARCHITECTURE.md)
 
 [Credits](NOTICE.txt) · [LGPL v3](LICENSE) · [GPL v3](COPYING)
