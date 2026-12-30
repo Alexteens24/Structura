@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the seven structure ports for Minecraft Java 26.2 through 26.4.1."""
 
+import argparse
 import os
 import shutil
 import sys
@@ -67,7 +68,7 @@ def package_zip():
         pending.unlink(missing_ok=True)
 
 
-def build():
+def build(*, boost_difficulty=True):
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     build_dungeons.build()
@@ -78,7 +79,10 @@ def build():
     build_desert_temple.build()
     build_extras.build()
     structure_overrides.apply(OUT)
-    difficulty.apply(OUT)
+    if boost_difficulty:
+        difficulty.apply(OUT)
+    else:
+        print("difficulty: keeping converted spawner, mob and spawn group values")
     modern.apply(OUT)
     write_pack_mcmeta()
     for name in ("LICENSE", "COPYING", "NOTICE.txt"):
@@ -88,4 +92,9 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--no-difficulty-boost", action="store_true",
+        help="Skip Structura's extra spawner, mob attribute and spawn group boosts.",
+    )
+    build(boost_difficulty=not parser.parse_args().no_difficulty_boost)
