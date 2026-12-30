@@ -1,12 +1,12 @@
 Structura - YUNG's Port
 Unofficial vanilla structure port for Minecraft Java 26.2, 26.3, 26.4 and 26.4.1
-Modified 2026-12-29
+Modified 2026-12-30
 
 Original projects by YUNGNICKYOUNG and contributors. All upstream rights
 and credits remain with their respective authors. No endorsement implied.
 The port converts custom processors to vanilla rules and baked NBT,
-rebuilds mineshaft geometry, adapts placement and loot, and increases
-combat difficulty. Structure overrides keep shared biome tags intact.
+rebuilds mineshaft geometry, adapts placement and loot, and by default
+increases combat difficulty. Structure overrides keep shared biome tags intact.
 The modern overlay converts block states, spawn counts and advancement predicates.
 
 The port is distributed under GNU LGPL version 3, without warranty.
