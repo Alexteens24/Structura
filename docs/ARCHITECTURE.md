@@ -47,12 +47,12 @@ biome's real materials and reproduces the mod config's probabilities.
 
 ### 5. Replacing vanilla structures
 
-The jungle temple builder and `tools/structure_overrides.py` point six
+The jungle temple builder and `tools/structure_overrides.py` point eight
 vanilla structures at empty biome tags in the corresponding port namespaces.
 The final pack leaves shared biome tags available to Terralith. Other packs
 that override the same structure definitions may still conflict.
 
-`tools/structures.json` contains the five other structure definitions for
+`tools/structures.json` contains the seven other structure definitions for
 Java 26.2. Review them when changing Minecraft versions. Monster rooms and
 desert wells are disabled separately through placed features.
 
@@ -112,5 +112,25 @@ java -DbundlerMainClass=net.minecraft.gametest.Main -jar /path/to/server.jar --p
 ```
 
 GameTest replaces its own gametestserver directory. Use an isolated folder.
-The seven probes use one template per namespace and the built-in always_pass
+The 11 probes use one template per namespace and the built-in always_pass
 function. They cover loading and placement, not natural distribution or loot.
+
+### 9. Strongholds, Nether Fortresses, Bridges and End Island
+
+`tools/build_expansions.py` runs before the structure overrides, difficulty pass
+and modern overlay. The source data and upstream licenses live under `upstream/`.
+
+- **Better Strongholds** uses vanilla concentric rings. Eyes of Ender target
+  the port. The start template includes the original portal room, so vanilla
+  jigsaw selection cannot omit it. Some original room caps and decorators
+  depend on Java code and are omitted.
+- **Better Nether Fortresses** uses the original templates, loot and fortress
+  mob spawns. The vanilla jigsaw size limit reduces expansion depth to 20.
+  The exclusion zone uses the vanilla Nether complexes set. Create variants,
+  dynamic supports and other custom processors are omitted.
+- **Bridges** uses surface jigsaws in river biomes. Vanilla jigsaws lack the
+  upstream checks for crossing angle, bank positions and water width, so
+  bridges can run along a river or fall short of a bank.
+- **Better End Island** contributes two decorative tower ruins to the outer
+  End. Vanilla manages the central island, dragon fight, pillars, gateways,
+  exit portal and spawn platform.

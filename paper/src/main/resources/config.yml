@@ -57,3 +57,19 @@ yungsextras:
   swamp_double_arches: true
   swamp_ogres: true
   swamp_pillars: true
+
+betterstrongholds:
+  enabled: true
+  stronghold: true
+
+betterfortresses:
+  enabled: true
+  fortress: true
+
+yungsbridges:
+  enabled: true
+  bridge: true
+
+betterendisland:
+  enabled: true
+  end_ruins: true

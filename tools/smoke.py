@@ -13,9 +13,10 @@ def create(source, target):
             name = entry.filename.split("/", 3)
             if len(name) == 4 and name[0] == "data" and name[2] == "structure" and entry.filename.endswith(".nbt"):
                 groups.setdefault(name[1], []).append((entry.file_size, name[3][:-4]))
-        assert len(groups) == 7
+        assert len(groups) == 11
         for ns, entries in groups.items():
-            template = sorted(entries)[len(entries) // 2][1]
+            template = ("baked/junction_with_portal" if ns == "betterstrongholds"
+                        else sorted(entries)[len(entries) // 2][1])
             tests.writestr(f"data/portcheck/test_instance/{ns}.json", json.dumps({
                 "type": "minecraft:function", "environment": "minecraft:default",
                 "function": "minecraft:always_pass", "max_ticks": 5,

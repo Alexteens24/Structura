@@ -31,7 +31,7 @@ public final class Check {
             String original = Files.readString(config);
             Files.writeString(config, original.replace("enabled: true", "enabled: false"));
             try (var zip = new ZipFile(Pack.build(dir).toFile())) {
-                check(disabled(zip) == 33, "all groups disabled");
+                check(disabled(zip) == 37, "all groups disabled");
                 check(zip.stream().noneMatch(e -> e.getName().contains("data/minecraft/")), "vanilla fallback");
             }
             Files.writeString(config, "betteroceanmonuments:\n  enabled: false\nbetterdungeons:\n  zombie_dungeon: false\n");
@@ -39,6 +39,19 @@ public final class Check {
                 var modern = zip.getEntry("modern/data/betterdungeons/worldgen/structure/zombie_dungeon.json");
                 check(new String(zip.getInputStream(modern).readAllBytes(), UTF_8).contains("#structura:disabled"), "modern toggle");
                 check(disabled(zip) == 2 && zip.getEntry(map) == null, "individual and group settings");
+            }
+            Files.writeString(config, "betterstrongholds:\n  stronghold: false\n"
+                    + "betterfortresses:\n  enabled: false\n");
+            try (var zip = new ZipFile(Pack.build(dir).toFile())) {
+                for (String path : new String[]{
+                        "data/minecraft/worldgen/structure/stronghold.json",
+                        "data/minecraft/tags/worldgen/structure/eye_of_ender_located.json",
+                        "modern/data/minecraft/advancement/story/follow_ender_eye.json",
+                        "modern/data/minecraft/worldgen/structure/fortress.json",
+                        "data/minecraft/advancement/nether/find_fortress.json"}) {
+                    check(zip.getEntry(path) == null, "restore vanilla " + path);
+                }
+                check(disabled(zip) == 2, "only Strongholds and Fortresses disabled");
             }
             Files.writeString(config, "betterdungeons:\n  enabled: maybe\n");
             try {

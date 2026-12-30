@@ -21,3 +21,7 @@ https://github.com/YUNG-GANG/YUNGs-Better-Mineshafts/tree/89399904d42d059e31dd3e
 https://github.com/YUNG-GANG/YUNGs-Better-Ocean-Monuments/tree/2174d15ed87ac9eb654dfd93dc3744d1288712df
 https://github.com/YUNG-GANG/YUNGs-Better-Witch-Huts/tree/9dae4e7ab320c98fd5925d97e59b87c39f278483
 https://github.com/YUNG-GANG/YUNGs-Extras/tree/33c1bde3dee72a310ca545544c1f0ce7aa48691f
+https://github.com/YUNG-GANG/YUNGs-Better-End-Island/tree/19a7f0291aec5c7accc0058d1ced7b471fbdc02b
+https://github.com/YUNG-GANG/YUNGs-Better-Strongholds/tree/2019b0472c9a97f854ec0c5961db180dbaa7becc
+https://github.com/YUNG-GANG/YUNGs-Bridges/tree/76a205836897b51c96bff1e144b0dd2ce6175b66
+https://github.com/YUNG-GANG/YUNGs-Mods/tree/fa2cd2c9ca7db4d5ef1642bbaf0199a037519563/YUNGs-Better-Fortresses

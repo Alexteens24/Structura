@@ -1,6 +1,6 @@
 # Structura - YUNG's Port
 
-An unofficial port of seven structure mods by YUNGNICKYOUNG and contributors for Minecraft Java 26.2, 26.3, 26.4 and 26.4.1. No mod loader or YUNG's API required.
+An unofficial port of 11 structure mods by YUNGNICKYOUNG and contributors for Minecraft Java 26.2, 26.3, 26.4 and 26.4.1. No mod loader or YUNG's API required.
 
 ## Install
 
@@ -25,3 +25,8 @@ The build replaces `mydatapack/`. By default Structura boosts spawners, hostile 
 [Comparison with the seven original mods](docs/MOD_COMPARISON.md) · [Conversion notes](docs/ARCHITECTURE.md)
 
 [Credits](NOTICE.txt) · [LGPL v3](LICENSE) · [GPL v3](COPYING)
+
+The pack includes Better Strongholds, Better Nether Fortresses, Bridges
+and decorative ruins from Better End Island. See the
+[port notes](docs/ARCHITECTURE.md#9-strongholds-nether-fortresses-bridges-and-end-island)
+for differences from the original mods.

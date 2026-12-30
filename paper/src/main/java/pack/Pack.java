@@ -14,6 +14,7 @@ final class Pack {
     private static final String STRUCT = BASE + "worldgen/structure/";
     private static final String FEATURE = BASE + "worldgen/placed_feature/";
     private static final String TAG = BASE + "tags/worldgen/structure/";
+    private static final String ADVANCEMENT = BASE + "advancement/";
     private final Set<String> enabled = new HashSet<>();
 
     private static InputStream resource(String name) throws IOException {
@@ -55,6 +56,9 @@ final class Pack {
     private boolean keep(String path) {
         return switch (path) {
             case STRUCT + "monument.json", TAG + "on_ocean_explorer_maps.json" -> enabled.contains("betteroceanmonuments");
+            case STRUCT + "stronghold.json", TAG + "eye_of_ender_located.json",
+                    ADVANCEMENT + "story/follow_ender_eye.json" -> enabled.contains("betterstrongholds");
+            case STRUCT + "fortress.json", ADVANCEMENT + "nether/find_fortress.json" -> enabled.contains("betterfortresses");
             case STRUCT + "jungle_pyramid.json" -> enabled.contains("betterjungletemples");
             case STRUCT + "desert_pyramid.json" -> enabled.contains("betterdeserttemples");
             case STRUCT + "swamp_hut.json" -> enabled.contains("betterwitchhuts.witch_hut");

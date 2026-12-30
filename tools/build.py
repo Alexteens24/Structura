@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the seven structure ports for Minecraft Java 26.2 through 26.4.1."""
+"""Build the structure ports for Minecraft Java 26.2 through 26.4.1."""
 
 import argparse
 import os
@@ -15,6 +15,7 @@ import build_witch_huts
 import build_jungle_temples
 import build_desert_temple
 import build_extras
+import build_expansions
 import difficulty
 import structure_overrides
 import modern
@@ -37,6 +38,10 @@ DESCRIPTION = [
     "Witch Huts",
     "Jungle & Desert Temples",
     "Extras",
+    "Strongholds",
+    "Nether Fortresses",
+    "Bridges",
+    "End Ruins",
 ]
 
 
@@ -78,6 +83,7 @@ def build(*, boost_difficulty=True):
     build_jungle_temples.build()
     build_desert_temple.build()
     build_extras.build()
+    build_expansions.build(OUT)
     structure_overrides.apply(OUT)
     if boost_difficulty:
         difficulty.apply(OUT)

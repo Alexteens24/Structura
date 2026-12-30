@@ -9,6 +9,8 @@ REPLACEMENTS = {
     "mineshaft_mesa": ("mineshaft_mesa", "bettermineshafts"),
     "swamp_hut": ("swamp_hut", "betterwitchhuts"),
     "desert_pyramid": ("desert_pyramid", "betterdeserttemples"),
+    "stronghold": ("stronghold", "betterstrongholds"),
+    "fortress": ("nether_fortress", "betterfortresses"),
 }
 
 
